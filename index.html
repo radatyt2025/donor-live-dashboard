@@ -145,6 +145,111 @@ body.tv .center .drop{font-size:clamp(130px,29vh,330px);line-height:1}
 body.tv .center:before{width:min(100%,49vh)}
 body.tv .center h2{margin-top:0;font-size:clamp(17px,2.35vh,29px);white-space:normal}
 @media(max-height:700px){body.tv .center .drop{font-size:24vh}body.tv .center{gap:8px}}
+
+/* Responsive layouts: phones, tablets, landscape and small laptops */
+html,body,#app{max-width:100%}
+.panel,.stats>*,.middle>*,.formgrid>*{min-width:0}
+.rank span,.entry span{overflow-wrap:anywhere}
+@media(max-width:1100px){
+  body:not(.tv) .wrap{width:100%;max-width:100%;padding:20px}
+  body.screen .middle{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}
+  body.screen .middle>.panel:last-child{grid-column:1/-1}
+  body.screen .blood{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.screen .center{min-height:260px}
+  body.screen .drop{font-size:clamp(130px,17vw,220px)}
+  body.screen .title{font-size:clamp(36px,5vw,62px)}
+  .panel{padding:18px}
+  .admin{max-width:850px}
+}
+@media(max-width:700px){
+  header{padding:12px 14px;gap:10px;flex-wrap:wrap}
+  header strong{font-size:clamp(13px,3.5vw,18px)}
+  header button{padding:9px 11px;font-size:12px}
+  body:not(.tv) .wrap{padding:14px 12px 24px}
+  body.screen .wrap{padding:14px 12px 24px}
+  body.screen .title{font-size:clamp(32px,8vw,50px);line-height:1.08}
+  body.screen .subtitle{font-size:clamp(10px,2.4vw,14px);letter-spacing:.16em;margin:7px 0 15px}
+  body.screen .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  body.screen .stats>.panel:last-child{grid-column:1/-1}
+  body.screen .panel{padding:14px;border-radius:16px}
+  body.screen .metric{font-size:12px}
+  body.screen .metric .num{font-size:clamp(30px,8vw,46px)}
+  body.screen .middle{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+  body.screen .middle>.panel:last-child{grid-column:auto}
+  body.screen .middle>.center{grid-row:1;min-height:210px;gap:8px;padding:14px 0}
+  body.screen .center:before{width:min(58%,215px)}
+  body.screen .drop{font-size:clamp(130px,37vw,195px)}
+  body.screen .center h2{font-size:18px;margin:0}
+  body.screen .panel h2{font-size:18px}
+  body.screen .rank{font-size:13px;gap:8px;padding:11px 0}
+  body.screen .rank b{flex:0 0 auto;padding:5px 10px}
+  body.screen .blood{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  body.screen .blood div{font-size:12px;padding:10px 2px}
+  body.screen .blood b{font-size:25px}
+  body.screen .goal{margin-top:12px}
+  body.screen .goal h2{font-size:16px;line-height:1.35}
+  body.screen .progress{height:17px;margin-top:10px}
+  .admin h1{font-size:clamp(23px,6vw,32px)}
+  .admin .panel{padding:16px;border-radius:16px}
+  .formgrid{grid-template-columns:minmax(0,1fr)}
+  .admin select,.admin input{font-size:16px;min-height:46px}
+  .admin button{min-height:44px}
+  .admin .entry{gap:10px;font-size:13px;align-items:center}
+  .admin .entry button{flex:0 0 auto;padding:9px 11px;font-size:12px}
+  .admin .toolbar{align-items:flex-end}
+  .event-card{padding:25px 18px;border-radius:22px;width:min(92vw,500px)}
+  .event-ring{width:65vw}
+  .event-kicker{font-size:12px;letter-spacing:.1em}
+  .event-main{font-size:clamp(35px,10vw,65px)}
+  .event-school{font-size:clamp(17px,5vw,26px);overflow-wrap:anywhere}
+  .milestone-title{font-size:clamp(36px,10vw,65px)}
+}
+@media(max-width:380px){
+  body.screen .blood{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.screen .stats{gap:7px}
+  body.screen .metric .num{font-size:28px}
+  header{padding:10px}
+}
+@media(min-width:701px) and (max-width:1100px){
+  body.screen .stats{gap:12px}
+  body.screen .metric .num{font-size:clamp(35px,4.5vw,56px)}
+  body.screen .middle>.panel:last-child{grid-column:1/-1}
+  .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+  /* A TV link opened on a mobile device must remain readable and scrollable. */
+  html.tv,body.tv{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  body.tv .wrap{height:auto;min-height:100dvh;overflow:visible;display:flex;gap:12px;padding:15px}
+  body.tv .title{font-size:clamp(32px,7vw,50px)}
+  body.tv .subtitle{font-size:clamp(10px,2vw,15px)}
+  body.tv .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  body.tv .stats>.panel:last-child{grid-column:1/-1}
+  body.tv .metric .num{font-size:clamp(32px,6vw,50px)}
+  body.tv .middle{display:flex;flex-direction:column;gap:12px;flex:initial}
+  body.tv .middle>.panel{overflow:visible;min-height:auto;padding:16px}
+  body.tv .middle>.panel h2{font-size:19px;margin-bottom:10px}
+  body.tv .middle .center{order:-1;display:flex;min-height:210px;gap:10px;padding:14px 0}
+  body.tv .center:before{width:min(56%,230px)}
+  body.tv .center .drop{font-size:clamp(130px,26vw,200px)}
+  body.tv .center h2{font-size:18px}
+  body.tv .rank{min-height:42px;font-size:14px;padding:10px 0}
+  body.tv .blood{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;gap:8px}
+  body.tv .blood div{min-height:74px;font-size:13px;padding:8px 2px}
+  body.tv .blood b{font-size:26px}
+  body.tv .goal h2{font-size:17px}
+  body.tv .wrap>p.muted{font-size:12px}
+}
+@media(max-width:480px){
+  body.tv .blood{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.tv .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:851px) and (max-height:600px){
+  body.tv .middle>.panel{padding:9px}
+  body.tv .middle>.panel h2{font-size:14px;margin-bottom:5px}
+  body.tv .center .drop{font-size:19vh}
+  body.tv .rank{padding:2px 0;font-size:11px}
+  body.tv .blood div{padding:2px}
+}
 </style></head><body><header><strong>🩸 Подаруй життя <span class="live">● LIVE</span></strong><nav class="toolbar"><button class="secondary" onclick="setMode('screen')">Екран</button><button class="secondary" onclick="setMode('admin')">Адмінпанель</button></nav></header><div id="donorEvent" class="event-layer" hidden aria-live="polite"><div class="event-wash"></div><div class="event-ring"></div><div class="event-ring two"></div><div class="event-card"><div class="event-drop">🩸</div><div class="event-kicker">РАЗОМ РЯТУЄМО ЖИТТЯ</div><div class="event-main">+1 ДОНОР</div><div id="eventSchool" class="event-school"></div></div></div><div id="milestoneEvent" class="milestone-layer" hidden aria-live="assertive"><div id="confettiHost"></div><div class="milestone-content"><div class="milestone-symbol">❤️🩸</div><div class="milestone-title">ЦІЛЬ ДОСЯГНУТО!</div><div id="milestoneSubtitle" class="milestone-subtitle"></div></div></div><main id="app"><div class="wrap"><p class="muted">Завантаження дашборду…</p></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script>const SUPABASE_URL='https://cygkwcenngjheqpmtlif.supabase.co',KEY='sb_publishable_H8TE3_Wr8G2v2N90Er2pLw_YnkdwGUk';
 const schools=['ІТ СТЕП Університет','ЛНУ ім. Івана Франка','ЛДУБЖД','ЛДУВС','ЛДУФК ім. І. Боберського'],types=['O−','O+','A−','A+','B−','B+','AB−','AB+'];
 const app=document.getElementById('app');if(!window.supabase){app.innerHTML='<div class="wrap panel"><h2>Не вдалося завантажити модуль Supabase</h2><p>Перезавантажте сторінку (Ctrl+F5). Якщо проблема залишиться, перевірте блокування CDN у браузері.</p></div>';throw new Error('Supabase library failed to load')}const client=window.supabase.createClient(SUPABASE_URL,KEY);let mode=['admin','tv'].includes(new URLSearchParams(location.search).get('mode'))?new URLSearchParams(location.search).get('mode'):'screen',state={goal:75,donors:[]},user=null,isAdmin=false,error='',recovery=false,notice='',eventQueue=[],eventActive=false,initialized=false,milestoneActive=false,milestoneTimer=null,previousGoal=75,previousCount=0;
